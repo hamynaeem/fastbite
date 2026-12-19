@@ -1,0 +1,7 @@
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist/cafe_bite/browser"
+
+[[plugins]]
+  package = "@netlify/angular-runtime"
