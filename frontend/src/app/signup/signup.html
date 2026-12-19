@@ -1,0 +1,581 @@
+<style>
+	:host {
+		display: block;
+		min-height: 100vh;
+		color: #292820;
+		font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	}
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	.page {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		min-height: 100vh;
+		background:
+			radial-gradient(circle at 82% 16%, rgba(230, 167, 94, 0.34) 0%, transparent 42%),
+			radial-gradient(circle at 62% 84%, rgba(168, 88, 54, 0.24) 0%, transparent 46%),
+			radial-gradient(circle at 92% 72%, rgba(38, 53, 44, 0.14) 0%, transparent 40%),
+			linear-gradient(145deg, #fbf8f2 0%, #f3ece0 100%);
+	}
+
+	/* Left Editorial Showcase with Layered Glass Rings */
+	.welcome {
+		position: relative;
+		display: flex;
+		align-items: flex-end;
+		min-height: 680px;
+		padding: clamp(32px, 6vw, 76px);
+		overflow: hidden;
+		color: #fffaf1;
+		background:
+			linear-gradient(180deg, rgba(28, 29, 22, 0.06), rgba(24, 21, 16, 0.82)),
+			radial-gradient(ellipse at 68% 28%, #e2a45c 0 12%, transparent 13%),
+			radial-gradient(ellipse at 35% 50%, #a95435 0 20%, transparent 21%),
+			linear-gradient(135deg, #6c3e2e, #26352c 58%, #b47846);
+	}
+
+	.welcome::before {
+		content: "";
+		position: absolute;
+		width: min(44vw, 480px);
+		aspect-ratio: 1;
+		top: 11%;
+		left: 50%;
+		transform: translateX(-50%);
+		border-radius: 50%;
+		background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.02) 68%);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		border: 1px solid rgba(255, 255, 255, 0.38);
+		box-shadow:
+			inset 0 2px 4px rgba(255, 255, 255, 0.45),
+			0 0 0 24px rgba(255, 255, 255, 0.05),
+			0 0 0 54px rgba(255, 255, 255, 0.03);
+	}
+
+	/* Frosted Editorial Glass Card on Left */
+	.welcome-copy {
+		position: relative;
+		z-index: 2;
+		max-width: 490px;
+		padding: 32px;
+		border-radius: 28px;
+		background: linear-gradient(
+			145deg,
+			rgba(255, 250, 241, 0.14) 0%,
+			rgba(255, 250, 241, 0.05) 100%
+		);
+		backdrop-filter: blur(22px) saturate(160%);
+		-webkit-backdrop-filter: blur(22px) saturate(160%);
+		border: 1px solid rgba(255, 250, 241, 0.26);
+		box-shadow:
+			0 24px 48px rgba(15, 13, 10, 0.32),
+			inset 0 1.5px 1px rgba(255, 255, 255, 0.42);
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 11px;
+		margin-bottom: 22px;
+		font-weight: 750;
+		font-size: 1.05rem;
+	}
+
+	.mark {
+		display: grid;
+		width: 40px;
+		height: 40px;
+		place-items: center;
+		border-radius: 13px;
+		background: linear-gradient(135deg, #f3ba74 0%, #d99345 100%);
+		color: #35291f;
+		font-size: 20px;
+		border: 1px solid rgba(255, 255, 255, 0.65);
+		box-shadow:
+			0 8px 18px rgba(217, 147, 69, 0.35),
+			inset 0 1.5px 1px rgba(255, 255, 255, 0.8);
+	}
+
+	.eyebrow {
+		margin: 0 0 12px;
+		color: #f4c384;
+		font-size: 11.5px;
+		font-weight: 750;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+
+	.welcome h1 {
+		margin: 0;
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: clamp(38px, 4.4vw, 60px);
+		font-weight: 500;
+		line-height: 1.04;
+		letter-spacing: -0.04em;
+	}
+
+	.welcome-copy > p:last-child {
+		max-width: 400px;
+		margin: 16px 0 0;
+		color: rgba(255, 250, 241, 0.85);
+		font-size: 15.5px;
+		line-height: 1.65;
+	}
+
+	/* Right Liquid Glass Form Sanctuary */
+	.form-side {
+		position: relative;
+		display: grid;
+		place-items: center;
+		padding: 40px 24px;
+		overflow: hidden;
+	}
+
+	/* Refractive light orbs behind the form card */
+	.orb {
+		position: absolute;
+		border-radius: 50%;
+		filter: blur(55px);
+		pointer-events: none;
+		z-index: 0;
+	}
+
+	.orb-amber {
+		width: 260px;
+		height: 260px;
+		top: 8%;
+		right: 10%;
+		background: rgba(230, 167, 94, 0.45);
+	}
+
+	.orb-terracotta {
+		width: 280px;
+		height: 280px;
+		bottom: 6%;
+		left: 8%;
+		background: rgba(168, 88, 54, 0.28);
+	}
+
+	.card {
+		position: relative;
+		z-index: 1;
+		width: min(100%, 468px);
+		padding: 36px 34px;
+		border-radius: 30px;
+
+		/* Multi-layered Liquid Glass Surface */
+		background: linear-gradient(
+			145deg,
+			rgba(255, 255, 255, 0.72) 0%,
+			rgba(255, 255, 255, 0.42) 52%,
+			rgba(255, 255, 255, 0.58) 100%
+		);
+		backdrop-filter: blur(26px) saturate(185%);
+		-webkit-backdrop-filter: blur(26px) saturate(185%);
+
+		/* Specular rim + floating depth */
+		border: 1px solid rgba(255, 255, 255, 0.82);
+		box-shadow:
+			0 24px 54px -14px rgba(53, 41, 31, 0.14),
+			0 4px 14px rgba(53, 41, 31, 0.05),
+			inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+			inset 0 -1px 2px rgba(255, 255, 255, 0.45);
+	}
+
+	/* Diagonal specular glass sheen */
+	.card::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		pointer-events: none;
+		background: linear-gradient(
+			130deg,
+			rgba(255, 255, 255, 0.45) 0%,
+			rgba(255, 255, 255, 0.06) 38%,
+			transparent 62%
+		);
+	}
+
+	.mobile-brand {
+		display: none;
+	}
+
+	.card h2 {
+		position: relative;
+		margin: 0;
+		font-family: Georgia, "Times New Roman", serif;
+		font-size: 35px;
+		font-weight: 500;
+		letter-spacing: -0.035em;
+		color: #292820;
+	}
+
+	.intro {
+		position: relative;
+		margin: 8px 0 24px;
+		color: #6b685f;
+		font-size: 14px;
+		line-height: 1.55;
+	}
+
+	.mode {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		opacity: 0;
+	}
+
+	/* Recessed Glass Pill Switcher */
+	.tabs {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 5px;
+		padding: 5px;
+		margin-bottom: 24px;
+		border-radius: 999px;
+		background: rgba(235, 229, 218, 0.52);
+		border: 1px solid rgba(255, 255, 255, 0.72);
+		box-shadow:
+			inset 0 1.5px 3px rgba(53, 41, 31, 0.07),
+			0 1px 0 rgba(255, 255, 255, 0.8);
+	}
+
+	.tabs label {
+		padding: 10px 14px;
+		border-radius: 999px;
+		color: #6b685f;
+		cursor: pointer;
+		font-size: 13.5px;
+		font-weight: 650;
+		text-align: center;
+		border: 1px solid transparent;
+		transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.tabs label:hover {
+		color: #292820;
+	}
+
+	/* Active Tab Pops Forward as Raised Glass Droplet */
+	#signup:checked ~ .tabs label[for="signup"],
+	#login:checked ~ .tabs label[for="login"] {
+		background: linear-gradient(
+			180deg,
+			rgba(255, 255, 255, 0.96) 0%,
+			rgba(255, 255, 255, 0.76) 100%
+		);
+		color: #292820;
+		border-color: rgba(255, 255, 255, 0.95);
+		box-shadow:
+			0 4px 12px rgba(53, 41, 31, 0.1),
+			inset 0 1px 0 rgba(255, 255, 255, 1);
+	}
+
+	#signup:focus-visible ~ .tabs,
+	#login:focus-visible ~ .tabs {
+		outline: 2px solid #a85836;
+		outline-offset: 2px;
+	}
+
+	.form-panel {
+		position: relative;
+		display: none;
+	}
+
+	#signup:checked ~ .signup-form,
+	#login:checked ~ .login-form {
+		display: block;
+		animation: panelFade 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	@keyframes panelFade {
+		from {
+			opacity: 0;
+			transform: translateY(6px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	.field {
+		margin-bottom: 16px;
+	}
+
+	.field label {
+		display: block;
+		margin-bottom: 6px;
+		color: #393831;
+		font-size: 13px;
+		font-weight: 650;
+	}
+
+	/* Translucent Frosted Inputs */
+	.field input {
+		width: 100%;
+		height: 48px;
+		padding: 0 15px;
+		border-radius: 14px;
+		outline: none;
+		color: #24231f;
+		font: inherit;
+		font-size: 14px;
+		background: rgba(255, 255, 255, 0.62);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		border: 1px solid rgba(255, 255, 255, 0.85);
+		box-shadow:
+			inset 0 1.5px 3px rgba(53, 41, 31, 0.05),
+			0 1px 0 rgba(255, 255, 255, 0.75);
+		transition: all 0.22s ease;
+	}
+
+	.field input::placeholder {
+		color: #9b968c;
+	}
+
+	.field input:hover {
+		background: rgba(255, 255, 255, 0.78);
+	}
+
+	.field input:focus {
+		background: rgba(255, 255, 255, 0.92);
+		border-color: rgba(168, 88, 54, 0.55);
+		box-shadow:
+			0 0 0 3.5px rgba(168, 88, 54, 0.14),
+			inset 0 1px 2px rgba(255, 255, 255, 0.9);
+	}
+
+	.options {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin: 2px 0 20px;
+		color: #6b685f;
+		font-size: 13px;
+	}
+
+	.remember {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		cursor: pointer;
+	}
+
+	.remember input {
+		accent-color: #a85836;
+	}
+
+	a {
+		color: #995033;
+		font-weight: 650;
+		text-decoration: none;
+	}
+
+	a:hover {
+		text-decoration: underline;
+	}
+
+	/* Primary Liquid Terracotta Glass CTA */
+	.submit {
+		width: 100%;
+		min-height: 49px;
+		border-radius: 999px;
+		color: #fff;
+		cursor: pointer;
+		font: inherit;
+		font-size: 14.5px;
+		font-weight: 700;
+		letter-spacing: 0.01em;
+		background: linear-gradient(135deg, #be6843 0%, #9b4d2d 100%);
+		border: 1px solid rgba(255, 255, 255, 0.45);
+		box-shadow:
+			0 10px 24px -6px rgba(168, 88, 54, 0.48),
+			inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+			inset 0 -1.5px 2px rgba(53, 24, 12, 0.25);
+		transition:
+			transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+			box-shadow 0.22s ease,
+			filter 0.22s ease;
+	}
+
+	.submit:hover {
+		transform: translateY(-1.5px);
+		filter: brightness(1.05);
+		box-shadow:
+			0 14px 28px -6px rgba(168, 88, 54, 0.56),
+			inset 0 1.5px 1px rgba(255, 255, 255, 0.72);
+	}
+
+	.submit:active {
+		transform: scale(0.985);
+	}
+
+	.terms {
+		margin: 15px 0 0;
+		color: #7d7970;
+		font-size: 12px;
+		line-height: 1.55;
+		text-align: center;
+	}
+
+	.divider {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin: 22px 0 16px;
+		color: #8c887f;
+		font-size: 12px;
+	}
+
+	.divider::before,
+	.divider::after {
+		content: "";
+		flex: 1;
+		height: 1px;
+		background: linear-gradient(90deg, transparent, rgba(53, 41, 31, 0.14), transparent);
+	}
+
+	/* Frosted Social Button */
+	.social {
+		width: 100%;
+		min-height: 47px;
+		border-radius: 999px;
+		color: #2f2e28;
+		cursor: pointer;
+		font: inherit;
+		font-size: 13.5px;
+		font-weight: 650;
+		background: rgba(255, 255, 255, 0.68);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+		border: 1px solid rgba(255, 255, 255, 0.88);
+		box-shadow:
+			0 4px 14px rgba(53, 41, 31, 0.06),
+			inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+		transition:
+			transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+			background 0.2s ease,
+			box-shadow 0.2s ease;
+	}
+
+	.social:hover {
+		transform: translateY(-1px);
+		background: rgba(255, 255, 255, 0.9);
+		box-shadow:
+			0 8px 20px rgba(53, 41, 31, 0.1),
+			inset 0 1.5px 1px rgba(255, 255, 255, 1);
+	}
+
+	.social:active {
+		transform: scale(0.985);
+	}
+
+	.hint {
+		margin: 20px 0 0;
+		color: #6b685f;
+		font-size: 13px;
+		text-align: center;
+	}
+
+	@media (max-width: 820px) {
+		.page {
+			grid-template-columns: 1fr;
+		}
+		.welcome {
+			display: none;
+		}
+		.form-side {
+			min-height: 100vh;
+			padding: 28px 18px;
+		}
+		.card {
+			max-width: 450px;
+			padding: 30px 24px;
+			border-radius: 26px;
+		}
+		.mobile-brand {
+			position: relative;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			margin-bottom: 24px;
+			font-weight: 750;
+			color: #292820;
+		}
+	}
+
+	@media (max-width: 380px) {
+		.form-side {
+			padding: 20px 14px;
+		}
+		.card {
+			padding: 24px 18px;
+		}
+		.card h2 {
+			font-size: 30px;
+		}
+		.options {
+			font-size: 12px;
+		}
+	}
+</style>
+
+<main class="page">
+	<aside class="welcome" aria-label="Welcome to Cafe Bite">
+		<div class="welcome-copy">
+			<div class="brand"><span class="mark" aria-hidden="true">☕</span><span>Cafe Bite</span></div>
+			<p class="eyebrow">A little taste of comfort</p>
+			<h1>Good food.<br>Good moments.</h1>
+			<p>Your favorite neighborhood cafe is just a few clicks away. Join us for fresh bites and the little things done well.</p>
+		</div>
+	</aside>
+	<section class="form-side" aria-label="Account access">
+		<div class="orb orb-amber" aria-hidden="true"></div>
+		<div class="orb orb-terracotta" aria-hidden="true"></div>
+
+		<div class="card">
+			<div class="mobile-brand"><span class="mark" aria-hidden="true">☕</span><span>Cafe Bite</span></div>
+			<h2>Welcome to Cafe Bite</h2>
+			<p class="intro">Create an account or sign in to pick up where you left off.</p>
+
+			<input class="mode" type="radio" name="account-mode" id="signup" checked aria-label="Create account">
+			<input class="mode" type="radio" name="account-mode" id="login" aria-label="Log in">
+			<div class="tabs" role="tablist" aria-label="Choose an account action">
+				<label for="signup" role="tab">Create account</label>
+				<label for="login" role="tab">Log in</label>
+			</div>
+
+			<form class="form-panel signup-form" aria-label="Create your account">
+				<div class="field"><label for="signup-name">Full name</label><input id="signup-name" name="name" type="text" placeholder="Your name" autocomplete="name" required></div>
+				<div class="field"><label for="signup-email">Email address</label><input id="signup-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+				<div class="field"><label for="signup-password">Password</label><input id="signup-password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required></div>
+				<button class="submit" type="submit">Create account</button>
+				<p class="terms">By creating an account, you agree to our <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>.</p>
+				<div class="divider">or sign up with</div>
+				<button class="social" type="button">Continue with Google</button>
+				<p class="hint">Already have an account? <a href="#login" onclick="document.getElementById('login').checked = true; return false;">Log in</a></p>
+			</form>
+
+			<form class="form-panel login-form" aria-label="Log in to your account">
+				<div class="field"><label for="login-email">Email address</label><input id="login-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+				<div class="field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+				<div class="options"><label class="remember"><input type="checkbox" name="remember"> Remember me</label><a href="#forgot-password">Forgot password?</a></div>
+				<button class="submit" type="submit">Log in</button>
+				<div class="divider">or continue with</div>
+				<button class="social" type="button">Continue with Google</button>
+				<p class="hint">New to Cafe Bite? <a href="#signup" onclick="document.getElementById('signup').checked = true; return false;">Create an account</a></p>
+			</form>
+		</div>
+	</section>
+</main>
