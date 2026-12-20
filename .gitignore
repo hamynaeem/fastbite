@@ -4,3 +4,7 @@ frontend/dist/
 frontend/.angular/
 frontend/.venv/
 frontend/.venv-1/
+venv/
+.venv/
+__pycache__/
+.env
